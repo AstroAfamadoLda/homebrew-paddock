@@ -1,4 +1,4 @@
-# homebrew-paddock-host
+# homebrew-paddock
 
 Homebrew tap for the **Paddock host**: the service that runs coding agents for a Paddock account on your own
 computer. The host connects to the Paddock web app (https://paddock.astroafamado.com), takes the runs queued for
@@ -10,7 +10,7 @@ The package is a prebuilt release. It needs no source checkout and no build on y
 ## Install
 
 ```sh
-brew install astroafamadolda/paddock-host/paddock
+brew install astroafamadolda/paddock/host
 ```
 
 Then connect the computer to your account. Get the key on the Account screen of the Paddock web app

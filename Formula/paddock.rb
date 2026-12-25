@@ -4,7 +4,7 @@ class Paddock < Formula
   version "1.0.1"
 
   bottle do
-    root_url "https://github.com/AstroAfamadoLda/homebrew-paddock-host/releases/download/v1.0.1"
+    root_url "https://github.com/AstroAfamadoLda/homebrew-paddock/releases/download/v1.0.1"
     sha256 cellar: :any_skip_relocation, arm64_sonoma: "27ca25ac6bc79f8bc7b87ca3607a6710b4d01568225ea6b30c5a02c9a423e90e"
   end
 
@@ -12,7 +12,7 @@ class Paddock < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/AstroAfamadoLda/homebrew-paddock-host/releases/download/v1.0.1/paddock-host-1.0.1-darwin-arm64.tar.gz"
+      url "https://github.com/AstroAfamadoLda/homebrew-paddock/releases/download/v1.0.1/paddock-host-1.0.1-darwin-arm64.tar.gz"
       sha256 "24ac82ca8ed6584bb346728e91ba3f96deacb4ccecbaad97b757d3aba3fc378a"
     end
     on_intel do
