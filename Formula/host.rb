@@ -1,11 +1,11 @@
-class Paddock < Formula
+class Host < Formula
   desc "Paddock host: runs coding agents for a Paddock account on this computer"
   homepage "https://paddock.astroafamado.com"
   version "1.0.1"
 
   bottle do
     root_url "https://github.com/AstroAfamadoLda/homebrew-paddock/releases/download/v1.0.1"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma: "27ca25ac6bc79f8bc7b87ca3607a6710b4d01568225ea6b30c5a02c9a423e90e"
+    sha256 cellar: :any_skip_relocation, arm64_sonoma: "31e7aaa76ce9ed772d03851e802a96f739cefd67961b6e7516ea4b2ef75b7fde"
   end
 
   depends_on "minisign"

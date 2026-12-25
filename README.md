@@ -36,7 +36,7 @@ When a step fails, the command stops and prints the log file path. Run it again 
 ## Requirements
 
 - macOS or Linux. This tap does not cover Windows: the Account screen shows the Windows command.
-- Homebrew. JDK 25 comes as the `openjdk@25` dependency of the formula.
+- Homebrew. The formula installs `minisign`, which checks the signature of an update.
 - A Claude Code login (`claude` in a terminal) on this computer. The host runs Claude Code with your login.
 - Docker for the knowledge and metrics services of the plugin. On macOS, `paddock connect` installs Colima.
 
@@ -53,7 +53,7 @@ When a step fails, the command stops and prints the log file path. Run it again 
 
 ```sh
 brew update
-brew upgrade paddock
+brew upgrade host
 paddock restart
 ```
 
@@ -62,13 +62,13 @@ The restart refuses while a run is in progress on this computer. In that case, t
 
 ## The sceptical-agentic plugin
 
-The package contains the sceptical-agentic plugin in `$(brew --prefix)/opt/paddock/libexec/plugin`. The
+The package contains the sceptical-agentic plugin in `$(brew --prefix)/opt/host/libexec/plugin`. The
 host installs it for your user in two ways:
 
 - `paddock connect` installs it (step 7 above).
 - The "Install sceptical-agentic on every computer" button in the web app tells each connected host to install it.
 
-Both install from the folder in this package, not from the network. After `brew upgrade paddock`,
+Both install from the folder in this package, not from the network. After `brew upgrade host`,
 `paddock restart` updates the plugin to the version in the new package.
 
 ## Uninstall
@@ -78,7 +78,7 @@ macOS:
 ```sh
 launchctl bootout gui/$(id -u)/com.paddock.node
 rm ~/Library/LaunchAgents/com.paddock.node.plist
-brew uninstall paddock
+brew uninstall host
 ```
 
 Linux:
@@ -86,7 +86,7 @@ Linux:
 ```sh
 systemctl --user disable --now paddock-node.service
 rm ~/.config/systemd/user/paddock-node.service
-brew uninstall paddock
+brew uninstall host
 ```
 
 To remove the plugin too:
@@ -101,5 +101,5 @@ if you do not need it. Remove the computer from the Account screen of the web ap
 
 ## Packages
 
-Each release of this repository has one asset, `paddock-host-<version>.tar.gz`, and the formula
-`Formula/paddock.rb` points to it with its sha256.
+Each release has the package `paddock-host-<version>-<platform>.tar.gz` and, for macOS on Apple silicon, the bottle
+`host-<version>.arm64_sonoma.bottle.tar.gz`. The formula `Formula/host.rb` points to both with their sha256.
